@@ -17,5 +17,8 @@ jobs:
           distribution: temurin
           java-version: '17'
           cache: maven
+      - uses: stCarolas/setup-maven@v5
+        with:
+          maven-version: '3.8.6'
       - name: Run tests and enforce 80% line coverage
-        run: ./mvnw --batch-mode verify
+        run: mvn --batch-mode verify
